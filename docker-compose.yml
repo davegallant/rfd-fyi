@@ -12,6 +12,8 @@ services:
       REFRESH_SECRET: "${RFD_REFRESH_SECRET:-local}"
       RFD_BASE_URL: "${RFD_BASE_URL:-https://forums.redflagdeals.com}"
       REDIRECTS_URL: "${REDIRECTS_URL:-https://raw.githubusercontent.com/davegallant/rfd-redirect-stripper/main/redirects.json}"
+      MCP_ENABLED: "${MCP_ENABLED:-true}"
+      MCP_AUTH_TOKEN: "${MCP_AUTH_TOKEN:-}"
     volumes:
       - rfd-state:/var/lib/rfd
 

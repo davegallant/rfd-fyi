@@ -19,6 +19,10 @@ export interface Env {
   };
   RFD_BASE_URL?: string;
   REDIRECTS_URL?: string;
+  /** `/mcp` is enabled unless set to "false" or "0". */
+  MCP_ENABLED?: string;
+  /** Optional bearer secret that unlocks saved search monitor tools on `/mcp`. */
+  MCP_AUTH_TOKEN?: string;
 }
 
 interface TopicsResponse {
