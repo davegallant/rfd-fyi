@@ -33,13 +33,8 @@
 
     <title>rfd-fyi</title>
 
-    <!-- Analytics - loaded async/defer so it doesn't block page -->
-    <script
-      async
-      defer
-      src="https://umami.davegallant.ca/script.js"
-      data-website-id="59ffe8be-509a-471e-8cd6-a63c5b35b7aa"
-    ></script>
+    <!-- Optional analytics: injected at build time when VITE_UMAMI_URL and VITE_UMAMI_WEBSITE_ID are set -->
+    <!-- __UMAMI_SCRIPT__ -->
 
     <!-- Theme detection script - runs before Vue loads to prevent flash of unstyled content.
          Reads the legacy 'theme' key, which persistUiPreferences() dual-writes alongside the
