@@ -168,6 +168,43 @@ describe("MCP HTTP transport", () => {
     });
   });
 
+  it("rejects GET SSE requests with 405 and Allow: POST, OPTIONS", async () => {
+    const { env } = makeEnv({ MCP_AUTH_TOKEN: TOKEN });
+    const request = new Request("https://rfd-fyi.example/mcp", {
+      headers: { accept: "text/event-stream" },
+    });
+    const response = await onRequestGet({ request, env });
+    expect(response.status).toBe(405);
+    expect(response.headers.get("allow")).toBe("POST, OPTIONS");
+    expect(response.headers.get("access-control-allow-origin")).toBe("*");
+    await expect(response.text()).resolves.toBe("");
+  });
+
+  it("rejects GET requests accepting text/event-stream alongside application/json with 405", async () => {
+    const { env } = makeEnv({ MCP_AUTH_TOKEN: TOKEN });
+    const request = new Request("https://rfd-fyi.example/mcp", {
+      headers: { accept: "text/event-stream, application/json" },
+    });
+    const response = await onRequestGet({ request, env });
+    expect(response.status).toBe(405);
+    expect(response.headers.get("allow")).toBe("POST, OPTIONS");
+    await expect(response.text()).resolves.toBe("");
+  });
+
+  it("serves discovery metadata on GET when Accept is application/json", async () => {
+    const { env } = makeEnv({ MCP_AUTH_TOKEN: TOKEN });
+    const request = new Request("https://rfd-fyi.example/mcp", {
+      headers: { accept: "application/json" },
+    });
+    const response = await onRequestGet({ request, env });
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      enabled: true,
+      server: "rfd-fyi",
+      endpoint: "/mcp",
+    });
+  });
+
   it("lists personal tools in discovery when the bearer token is valid", async () => {
     const { env } = makeEnv({ MCP_AUTH_TOKEN: TOKEN });
     const request = new Request("https://rfd-fyi.example/mcp", { headers: { authorization: `Bearer ${TOKEN}` } });

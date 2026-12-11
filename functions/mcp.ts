@@ -45,6 +45,13 @@ export function onRequestOptions(): Response {
 
 /** Discovery metadata, so the settings UI can show status without speaking JSON-RPC. */
 export async function onRequestGet({ request, env }: Context): Promise<Response> {
+  const accept = request.headers.get("accept") ?? "";
+  if (accept.includes("text/event-stream")) {
+    return new Response(null, {
+      status: 405,
+      headers: headers({ allow: "POST, OPTIONS" }),
+    });
+  }
   if (!isMcpEnabled(env)) return json({ enabled: false, server: SERVER_NAME });
   const authenticated = await isBearerAuthorized(request, env.MCP_AUTH_TOKEN);
   return json({
