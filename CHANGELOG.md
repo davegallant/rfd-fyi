@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.21.0] - 2027-01-01
+
+### Added
+
+- Umami analytics is now opt-in at build time. Hosted builds can enable it with `VITE_UMAMI_URL` and `VITE_UMAMI_WEBSITE_ID`; unconfigured self-hosted builds no longer load the analytics script.
+
 ## [0.20.0] - 2026-11-01
 
 ### Changed
