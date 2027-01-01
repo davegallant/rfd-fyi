@@ -13,7 +13,11 @@ const version = readFileSync("VERSION", "utf-8").trim();
 const UMAMI_PLACEHOLDER = "<!-- __UMAMI_SCRIPT__ -->";
 
 function escapeAttribute(value) {
-  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 }
 
 /**
@@ -34,9 +38,13 @@ function umamiAnalytics() {
       const websiteId = env.VITE_UMAMI_WEBSITE_ID?.trim();
       if (!url || !websiteId) return;
       try {
-        umami = { url, websiteId, origin: new URL(url).origin };
+        const parsedUrl = new URL(url);
+        if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+          throw new Error("VITE_UMAMI_URL must use http or https");
+        }
+        umami = { url, websiteId, origin: parsedUrl.origin };
       } catch {
-        throw new Error(`VITE_UMAMI_URL is not an absolute URL: ${url}`);
+        throw new Error(`VITE_UMAMI_URL must be an absolute HTTP(S) URL: ${url}`);
       }
     },
     transformIndexHtml(html) {
